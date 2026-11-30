@@ -130,3 +130,26 @@ jobs:
           docker push "${IMAGE_NAME}:${GITHUB_SHA}" | tee push-sha.log
           docker push "${IMAGE_NAME}:latest" | tee push-latest.log
           grep -E 'digest: sha256:' push-sha.log push-latest.log
+  deploy:
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, devops-vm]
+    permissions:
+      contents: read
+    concurrency:
+      group: deploy-devops-vm
+      cancel-in-progress: false
+    env:
+      VM_HOST: 192.168.56.102          # замените своим адресом Host-only
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false   # токен для git push заданию не нужен
+
+      - name: Deploy with Ansible
+        working-directory: ansible
+        run: ansible-playbook -e "app-tag=${GITHUB_SHA}" site.yml
+
+      - name: Check through Nginx
+        run: curl --fail http://$VM_HOST/health
