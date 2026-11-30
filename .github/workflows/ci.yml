@@ -149,7 +149,7 @@ jobs:
 
       - name: Deploy with Ansible
         working-directory: ansible
-        run: ansible-playbook -e "app-tag=${GITHUB_SHA}" site.yml
+        run: ansible-playbook -e "app_tag=${GITHUB_SHA}" site.yml
 
       - name: Check through Nginx
         run: curl --fail http://$VM_HOST/health
