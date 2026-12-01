@@ -140,7 +140,7 @@ jobs:
       group: deploy-devops-vm
       cancel-in-progress: false
     env:
-      VM_HOST: 192.168.56.101
+      VM_HOST: 192.168.56.102
     steps:
       - name: Checkout
         uses: actions/checkout@v7
