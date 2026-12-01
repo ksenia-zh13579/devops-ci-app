@@ -140,12 +140,12 @@ jobs:
       group: deploy-devops-vm
       cancel-in-progress: false
     env:
-      VM_HOST: 192.168.56.102          # замените своим адресом Host-only
+      VM_HOST: 192.168.56.101
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          persist-credentials: false   # токен для git push заданию не нужен
+          persist-credentials: false
 
       - name: Deploy with Ansible
         working-directory: ansible
